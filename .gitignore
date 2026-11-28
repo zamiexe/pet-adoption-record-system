@@ -1,0 +1,6 @@
+pets.csv
+pets.csv.tmp
+pets_skipped.csv
+__pycache__/
+*.pyc
+.venv/
