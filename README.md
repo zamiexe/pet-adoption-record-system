@@ -142,6 +142,4 @@ Run `python test_pet_adoption.py -v`. The results below are from our run of the 
 - There is no backup of `pets.csv`, and no import or export.
 - Possible improvements: undo an adoption, sort and filter the table, and a simple report file.
 
-## Acknowledgment
 
-An AI assistant (Claude) was used to help write and test this project. We reviewed the code and are responsible for the submission.
