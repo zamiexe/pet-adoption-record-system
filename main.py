@@ -1,4 +1,4 @@
-"""main.py - menu for the Pet Adoption Record System (run this file)."""
+"""main.py - menu for the Pet Adoption Record System."""
 import pet_logic
 import pet_storage
 
