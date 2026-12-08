@@ -1,6 +1,9 @@
+# data created while using the program
 pets.csv
 pets.csv.tmp
 pets_skipped.csv
+
+# Python
 __pycache__/
 *.pyc
 .venv/

@@ -1,3 +1,45 @@
+# Pet Adoption Record System — GUI Edition
+
+**Authors:** Raymond Brylle Apurada, Samdria Calagos
+
+## Start in VS Code (Windows PowerShell)
+
+Extract the ZIP, open the `pet-adoption-record-system` folder, and open Terminal → New Terminal. Run these commands in order:
+
+```powershell
+python -m pip install -r requirements.txt
+python pet_adoption_gui.py
+```
+
+If `python` is not recognized, replace it with `py`. PyQt6 requires a compatible Python version and a desktop environment. The original console version can still be started with `python main.py` (no extra dependency).
+
+The GUI reproduces Omaigha's native PyQt layout: Pets and Adoption History tabs, live name search, pet details form, Add/Update/Delete/Clear buttons, selectable records, care tips, adoption form and receipt, status bar, and summary. Both interfaces share the original `pets.csv`; do not run both at the same time because each loads records into memory. The CSV schema is unchanged, so contact and adoption date from the SQLite-based reference are not included. History is derived from existing adopter names and fees. No SQLite database is needed.
+
+### Demo with separate records
+
+```powershell
+$env:PET_DATA_FILE = Join-Path $env:TEMP ("pet-demo-" + [guid]::NewGuid().ToString() + ".csv")
+python pet_adoption_gui.py
+```
+
+Add Buddy (dog, 3), Milo (cat, 7), and Luna (other, 2). Search `MI`; clear the search, select Luna and update her age to 8; select Buddy, enter Ana Reyes and click Adopt. Check Adoption History and summary. To try a deletion, select an available pet, then click Delete and confirm. Try adopting Buddy again or entering age 31 to demonstrate validation. Close and reopen the GUI using the same terminal to demonstrate persistence.
+
+### Automated tests
+
+```powershell
+python -m unittest discover -v
+```
+
+Includes the original 16 tests and 6 new integration tests for the GUI's CSV adapter. The Qt window itself requires a local GUI environment and was not launched in the packaging environment. The GUI saves through a copy of the records so a failed write does not change the displayed data.
+
+New files: `pet_adoption_gui.py` (PyQt window), `pet_gui_model.py` (CSV adapter), `test_pet_gui_model.py` (adapter tests), `requirements.txt` (dependency).
+
+---
+
+## Original console project documentation
+
+The following original documentation is retained for the CLI, CSV schema, and original tests.
+
 # Pet Adoption Record System
 
 CS26L – 2nd Laboratory Examination (Software Development)  
@@ -142,4 +184,6 @@ Run `python test_pet_adoption.py -v`. The results below are from our run of the 
 - There is no backup of `pets.csv`, and no import or export.
 - Possible improvements: undo an adoption, sort and filter the table, and a simple report file.
 
+## Acknowledgment
 
+An AI assistant (Claude) was used to help write and test this project. We reviewed the code and are responsible for the submission.
