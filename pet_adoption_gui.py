@@ -1,5 +1,4 @@
-"""Pet Adoption Record System - PyQt interface adapted from Omaigha.
-Authors of original projects: Raymond Brylle Apurada, Samdria Calagos.
+"""Pet Adoption Record System - PyQt interface 
 Run: python pet_adoption_gui.py (install PyQt6 first).
 Uses the original CSV records and business logic, not SQLite.
 """
